@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<title>Polix Sin — Realizador Audiovisual & Director Creativo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Polix (Pol) — realizador audiovisual y técnico multidisciplinar. Videoclips, visualizers, eventos, cine, portadas y sonido.">
+
+<!-- Fonts: Dela Gothic One (Bubble/Graffiti), Syne & Space Grotesk -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --ink-dim: #666666;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Hide scrollbar for Chrome, Safari, Opera, Edge and Firefox while keeping scrolling functional */
+html, body {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+
+::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+/* Navigation bar styling */
+.nav-fixed {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e4e4e7;
+}
+
+/* Graffiti / Bubble Header Font */
+.bubble-title {
+  font-family: 'Dela Gothic One', cursive, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+  -webkit-text-stroke: 2.5px #000000;
+  paint-order: stroke fill;
+  text-shadow: 2px 2px 0px #000000;
+  transition: transform 0.4s var(--ease);
+}
+
+@media (max-width: 640px) {
+  .bubble-title {
+    -webkit-text-stroke: 1.8px #000000;
+    text-shadow: 1.5px 1.5px 0px #000000;
+  }
+}
+
+.font-syne {
+  font-family: 'Syne', sans-serif;
+}
+
+/* Full Width Viewport Grid Layout - Spans 100vw edge to edge */
+.full-width-grid-container {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+}
+
+.seamless-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background-color: #e4e4e7; /* Clean zinc divider lines */
+  border-top: 1px solid #e4e4e7;
+  border-bottom: 1px solid #e4e4e7;
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .seamless-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .seamless-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Specific aspect ratios for cards: Cine (2/3 vertical poster), Cover (1/1 square), Default (16/9 video) */
+.thumb-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.thumb-box.cine {
+  aspect-ratio: 2 / 3;
+}
+
+.thumb-box.cover {
+  aspect-ratio: 1 / 1;
+}
+
+.thumb-box video, 
+.thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Completely fills frame with no black sidebars */
+  display: block;
+}
+
+/* Circular Play Button matching reference image */
+.play-btn-circle {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: all 0.3s var(--ease);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.work-card:hover .play-btn-circle {
+  background: #ffffff;
+  color: #000000;
+  transform: scale(1.1);
+  border-color: #000000;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+/* Custom Audio Player / Track Row Styles */
+.audio-track-row {
+  border-bottom: 1px solid #e4e4e7;
+  transition: all 0.25s var(--ease);
+}
+
+.audio-track-row:hover {
+  background-color: #f8f8f8;
+}
+
+.sound-wave-bar {
+  display: inline-block;
+  width: 3px;
+  background-color: #000000;
+  border-radius: 2px;
+  animation: soundWave 1.2s infinite ease-in-out alternate;
+}
+
+@keyframes soundWave {
+  0% { height: 4px; }
+  100% { height: 18px; }
+}
+
+.sound-wave-bar:nth-child(2) { animation-delay: 0.2s; }
+.sound-wave-bar:nth-child(3) { animation-delay: 0.4s; }
+.sound-wave-bar:nth-child(4) { animation-delay: 0.1s; }
+.sound-wave-bar:nth-child(5) { animation-delay: 0.5s; }
+</style>
+</head>
+<body class="selection:bg-black selection:text-white bg-white text-black">
+
+  <!-- Top Sticky Navigation Bar -->
+  <nav class="nav-fixed py-3.5 px-6">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <a href="#" class="font-syne font-black text-lg tracking-tight uppercase hover:text-zinc-600 transition-colors">
+        POLIX SIN
+      </a>
+      <div class="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm font-mono lowercase overflow-x-auto no-scrollbar py-1">
+        <a href="#videoclips" class="whitespace-nowrap hover:text-zinc-500 transition-colors">videoclips</a>
+        <a href="#visualizers" class="whitespace-nowrap hover:text-zinc-500 transition-colors">visualizers</a>
+        <a href="#eventos" class="whitespace-nowrap hover:text-zinc-500 transition-colors">eventos</a>
+        <a href="#cine" class="whitespace-nowrap hover:text-zinc-500 transition-colors">cine</a>
+        <a href="#portadas" class="whitespace-nowrap hover:text-zinc-500 transition-colors">portadas</a>
+        <a href="#sonido" class="whitespace-nowrap hover:text-zinc-500 transition-colors">sonido</a>
+        <a href="#bio" class="whitespace-nowrap hover:text-zinc-500 transition-colors">bio</a>
+        <a href="#contacto" class="whitespace-nowrap hover:text-zinc-500 transition-colors font-bold text-black border-b border-black">contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header / Top Title & Subtitle Area -->
+  <header class="pt-10 pb-8 px-6 max-w-7xl mx-auto">
+    <h1 class="text-4xl sm:text-6xl md:text-7xl font-black font-syne uppercase tracking-tight text-black">
+      POLIX SIN
+    </h1>
+    <p class="mt-3 text-base sm:text-xl text-zinc-600 max-w-3xl leading-relaxed font-normal">
+      Realizador audiovisual y técnico multidisciplinar (rodaje, montaje y sonido).
+    </p>
+    <div class="mt-8 border-b border-zinc-300 w-full"></div>
+  </header>
+
+  <!-- Works Sections (Stacked Vertically) -->
+  <main id="trabajos" class="py-4 bg-white">
+    <div id="all-sections-container">
+      <!-- Dynamic rendering of Videoclips, Visualizers, Eventos, Cine, Portadas, Sonido -->
+    </div>
+  </main>
+
+  <!-- Services Section -->
+  <section id="servicios" class="py-20 px-6 max-w-7xl mx-auto border-t border-zinc-200">
+    <div class="mb-12">
+      <h2 class="text-4xl md:text-6xl font-bold font-syne uppercase text-black">Lo que hago</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="p-8 border border-zinc-300 bg-white hover:bg-black hover:text-white transition-all duration-300 group rounded-lg">
+        <span class="text-xs font-mono text-zinc-400 group-hover:text-zinc-400">01</span>
+        <h3 class="text-2xl font-bold font-syne mt-3 mb-2">Dirección</h3>
+        <p class="text-sm text-zinc-600 group-hover:text-zinc-300 leading-relaxed">Conceptualización visual, guion técnico y dirección de arte orientada a la identidad del artista.</p>
+      </div>
+      <div class="p-8 border border-zinc-300 bg-white hover:bg-black hover:text-white transition-all duration-300 group rounded-lg">
+        <span class="text-xs font-mono text-zinc-400 group-hover:text-zinc-400">02</span>
+        <h3 class="text-2xl font-bold font-syne mt-3 mb-2">Grabación</h3>
+        <p class="text-sm text-zinc-600 group-hover:text-zinc-300 leading-relaxed">Operador de cámara en plató, sets cinematográficos, exteriores dinámicos y eventos en vivo.</p>
+      </div>
+      <div class="p-8 border border-zinc-300 bg-white hover:bg-black hover:text-white transition-all duration-300 group rounded-lg">
+        <span class="text-xs font-mono text-zinc-400 group-hover:text-zinc-400">03</span>
+        <h3 class="text-2xl font-bold font-syne mt-3 mb-2">Edición & Montaje</h3>
+        <p class="text-sm text-zinc-600 group-hover:text-zinc-300 leading-relaxed">Edición rítmica, corte expresivo y montaje narrativo adaptable a géneros urbanos y alternativos.</p>
+      </div>
+      <div class="p-8 border border-zinc-300 bg-white hover:bg-black hover:text-white transition-all duration-300 group rounded-lg">
+        <span class="text-xs font-mono text-zinc-400 group-hover:text-zinc-400">04</span>
+        <h3 class="text-2xl font-bold font-syne mt-3 mb-2">Etalonaje</h3>
+        <p class="text-sm text-zinc-600 group-hover:text-zinc-300 leading-relaxed">Corrección de color y creación de LUTs/Looks cinemáticos para potenciar la atmósfera del proyecto.</p>
+      </div>
+      <div class="p-8 border border-zinc-300 bg-white hover:bg-black hover:text-white transition-all duration-300 group rounded-lg">
+        <span class="text-xs font-mono text-zinc-400 group-hover:text-zinc-400">05</span>
+        <h3 class="text-2xl font-bold font-syne mt-3 mb-2">Sonido Directo</h3>
+        <p class="text-sm text-zinc-600 group-hover:text-zinc-300 leading-relaxed">Captura técnica de audio limpia en rodaje, micrófonos de solapa y microfonía de estudio.</p>
+      </div>
+      <div class="p-8 border border-zinc-300 bg-white hover:bg-black hover:text-white transition-all duration-300 group rounded-lg">
+        <span class="text-xs font-mono text-zinc-400 group-hover:text-zinc-400">06</span>
+        <h3 class="text-2xl font-bold font-syne mt-3 mb-2">Mezcla & Máster</h3>
+        <p class="text-sm text-zinc-600 group-hover:text-zinc-300 leading-relaxed">Tratamiento de audio, limpieza, mezcla y masterización lista para distribución digital.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bio Section -->
+  <section id="bio" class="py-20 px-6 max-w-5xl mx-auto border-t border-zinc-200">
+    <div class="mb-12">
+      <h2 class="text-4xl md:text-6xl font-bold font-syne uppercase text-black">Bio & Recorrido</h2>
+    </div>
+
+    <div class="space-y-6 relative before:absolute before:inset-0 before:left-[19px] sm:before:left-[119px] before:w-[1px] before:bg-zinc-300" id="timeline">
+      <!-- Dynamic timeline items generated via JS -->
+    </div>
+  </section>
+
+  <!-- Contact & Footer Section -->
+  <section id="contacto" class="py-20 px-6 max-w-5xl mx-auto text-center border-t border-zinc-200">
+    <h2 class="text-4xl md:text-7xl font-black font-syne mt-4 mb-6 text-black uppercase tracking-tight">
+      ¿Tienes un proyecto en mente?
+    </h2>
+    <p class="text-zinc-600 max-w-lg mx-auto text-base sm:text-lg leading-relaxed mb-8">
+      Disponible para dirección de videoclips, proyectos independientes, giras o soporte técnico audiovisual.
+    </p>
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sincortespablo@gmail.com" target="_blank" rel="noopener" class="inline-flex items-center gap-3 px-8 py-4 bg-black text-white font-bold hover:bg-zinc-800 transition-all text-sm uppercase tracking-wider rounded-full shadow-lg hover:scale-105">
+      Escribir un correo
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+    </a>
+
+    <footer class="mt-24 pt-8 border-t border-zinc-200 flex flex-col sm:flex-row justify-between items-center text-xs font-mono text-zinc-500 gap-4">
+      <div>© Polix Sin — Realizador Audiovisual</div>
+      <a href="https://instagram.com/polixsin" target="_blank" rel="noopener" class="text-black font-bold hover:underline">@polixsin en Instagram ↗</a>
+    </footer>
+  </section>
+
+  <!-- Modal Youtube Video Player -->
+  <div id="modal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center z-[100] p-4">
+    <div class="w-full max-w-5xl aspect-video relative bg-black border border-zinc-800 rounded-lg overflow-hidden shadow-2xl">
+      <button id="modal-close" class="absolute -top-12 right-0 bg-white text-black hover:bg-zinc-200 px-4 py-2 text-xs font-bold uppercase font-mono tracking-wider border border-black rounded-full transition-all">
+        Cerrar ✕
+      </button>
+      <div id="player" class="w-full h-full"></div>
+    </div>
+  </div>
+
+  <script>
+  const rolesDireccion = ["Dirección", "Grabación", "Edición", "Color"];
+  const camOp = ["Operador de cámara"];
+
+  const data = {
+    videoclips: [
+      {id:"1nBSGRurijs", title:"Menina", meta:"Bea Kres & Dtoto", roles:rolesDireccion, video:"https://files.catbox.moe/xviqgk.mp4", poster:"https://i.ibb.co/N6t2StWj/menina-completo-6-color-mejor-00-01-53-08-Imagen-fija011.png"},
+      {id:"U3iPYsm3Cxc", title:"Ya No Estoy Roto", meta:"Siggma & Mlager", roles:rolesDireccion, video:"https://files.catbox.moe/1z9xv0.mp4", poster:"https://i.ibb.co/LdgxTZL1/sigmilla.png"},
+      {id:"C8U1537hOq4", title:"Fullcolors", meta:"Bled & BND", roles:rolesDireccion, video:"https://files.catbox.moe/pw4moh.mp4", poster:"https://i.ibb.co/3mM3YfMq/bled-y-nenid.png"},
+      {id:"3cLoDrOehCc", title:"Toxic", meta:"Siggma", roles:rolesDireccion, video:"https://files.catbox.moe/k8rksm.mp4", poster:"https://i.ibb.co/1G6fSy47/sigmilla-dossss.png"},
+      {id:"iYa6EDdnwx4", title:"Tan Tan Rápido", meta:"Pretty Cher", roles:["Dirección","Grabación","Edición","Color","Grafismo"], poster:"https://i.ibb.co/V0m4B5Rw/secu-00-02-47-06-Imagen-fija007.png"},
+      {id:"y0zWRptNfcY", title:"For Real", meta:"Siggma", roles:["Dirección","Grabación","Edición","Color","Grafismo"], poster:"https://i.imgur.com/zYXZE1F.png"},
+      {id:"K385Vhja6Ek", title:"Shaking Shaking", meta:"Fer AG", roles:rolesDireccion, video:"https://files.catbox.moe/mowfl3.mp4", poster:"https://i.ibb.co/BKBB1Mt5/fercillo.png"},
+      {id:"H1F8HjPRBhA", title:"Gabbana", meta:"Bled", roles:rolesDireccion, video:"https://files.catbox.moe/y1dbna.mp4", poster:"https://i.ibb.co/4Zgjd1n6/bledidos.png"}
+    ],
+    visualizers: [
+      {id:"1U4H_JSGDYQ", title:"Tristesse in Amin", meta:"Pretty Cher", roles:["Dirección","Fotografía","Edición"], poster:"https://img.youtube.com/vi/1U4H_JSGDYQ/maxresdefault.jpg"}
+    ],
+    eventos: [
+      {id:"YR2cPUNl6_8", title:"CYPHER FU IV: Apocalipsis", meta:"Fu Battles", roles:["Editor de vídeo"], poster:"https://img.youtube.com/vi/YR2cPUNl6_8/maxresdefault.jpg"},
+      {id:"VM6KKKOROsY", title:"Sweet Pain vs Navas", meta:"Fu Battles", roles:camOp, poster:"https://img.youtube.com/vi/VM6KKKOROsY/maxresdefault.jpg"},
+      {id:"xupqzcEyCWc", title:"Fabiuki vs Dr. Filtros", meta:"Fu Battles", roles:camOp, poster:"https://img.youtube.com/vi/xupqzcEyCWc/maxresdefault.jpg"},
+      {id:"--wYswsBSVk", title:"Kmbra vs Belico", meta:"Fu Battles", roles:camOp, poster:"https://img.youtube.com/vi/--wYswsBSVk/maxresdefault.jpg"},
+      {id:"t8ihVtC7L7M", title:"Showcase: Rastachai", meta:"Fu Battles", roles:camOp, poster:"https://img.youtube.com/vi/t8ihVtC7L7M/maxresdefault.jpg"},
+      {id:"yAbMVEwpvUE", title:"Iban vs Nacho SRK", meta:"Fu Battles", roles:camOp, poster:"https://img.youtube.com/vi/yAbMVEwpvUE/maxresdefault.jpg"},
+      {id:"mlfH3KLzXYE", title:"Owen vs NQP", meta:"Fu Battles", roles:camOp, poster:"https://img.youtube.com/vi/mlfH3KLzXYE/maxresdefault.jpg"},
+      {id:"XhnqYYo1oLA", title:"Viti vs Ander 2k", meta:"Fu Battles", roles:camOp, poster:"https://img.youtube.com/vi/XhnqYYo1oLA/maxresdefault.jpg"},
+      {id:"4Z_W6AU-d6c", title:"Cypher Fu II", meta:"Fu Battles", roles:camOp, poster:"https://img.youtube.com/vi/4Z_W6AU-d6c/maxresdefault.jpg"},
+      {id:"2mGOL58TfL4", title:"Show: Lema y Siggma", meta:"Vainalismo", roles:["Grabación","Edición","Color"], poster:"https://img.youtube.com/vi/2mGOL58TfL4/maxresdefault.jpg"},
+      {id:"w01-Ek-caZY", title:"Show: Fer AG y Luck", meta:"Vainalismo", roles:["Grabación","Edición","Color"], poster:"https://img.youtube.com/vi/w01-Ek-caZY/maxresdefault.jpg"},
+      {id:"68ByqUOJMpA", title:"Show: Fer AG y Koa", meta:"Vainalismo", roles:["Grabación","Edición","Color"], poster:"https://img.youtube.com/vi/68ByqUOJMpA/maxresdefault.jpg"},
+      {id:"QbzTO8wobF0", title:"Suppest #1", meta:"Suppest", roles:["Operador de cámara","Iluminación"], poster:"https://img.youtube.com/vi/QbzTO8wobF0/maxresdefault.jpg"}
+    ],
+    cine: [
+      {externalUrl:"https://www.primevideo.com/detail?gti=amzn1.dv.gti.b47aaea3-fb77-4cdf-9d3d-6da76c2265d1", title:"Rider", meta:"Ignacio Estaregui", roles:["Making of"], poster:"https://a.ltrbxd.com/resized/film-poster/1/1/5/9/4/6/9/1159469-rider-0-2000-0-3000-crop.jpg?v=467e8b705d", format:"cine"},
+      {externalUrl:"https://letterboxd.com/film/miss-insomnia/", title:"Miss Insomnia", meta:"Pablo Traid", roles:["Color"], poster:"https://a.ltrbxd.com/resized/film-poster/1/3/2/4/0/6/7/1324067-miss-insomnia-0-2000-0-3000-crop.jpg?v=bd8af7f897", format:"cine"},
+      {title:"Murderbot", meta:"Apple TV", roles:["Auxiliar de producción"], poster:"https://static.wikia.nocookie.net/doblaje/images/5/50/Murderbot_xlg.jpg/revision/latest?cb=20250513231839&path-prefix=es", format:"cine"}
+    ],
+    portadas: [
+      {title:"Tristesse in Amin", meta:"Pretty Cher", roles:["Dirección","Fotografía","Edición"], poster:"https://cdn-images.dzcdn.net/images/cover/de93de9d35c0bae86e9fdd144554d165/500x500-000000-80-0-0.jpg", format:"cover"}
+    ],
+    sonido: [
+      {id:"K385Vhja6Ek", title:"Shaking Shaking", meta:"Fer AG", roles:["Grabación","Mezcla","Mastering"], poster:"https://cdn-images.dzcdn.net/images/cover/35ef88d29f1c33bfe779717ebf86c02d/500x500-000000-80-0-0.jpg"},
+      {id:"8MN66tLdqtQ", title:"Anecoide", meta:"VíctorLDV & Lu Demie", roles:["Mezcla","Mastering"], poster:"https://i.ibb.co/5xrwL5ZN/a-W7y7Kc.png"},
+      {id:"6iw0lXp-Qeg", title:"Isaac Peral", meta:"Fer AG", roles:["Grabación","Mezcla","Mastering"], poster:"https://cdn-images.dzcdn.net/images/cover/a0a742c83a977498b943b33e1b73ea1f/500x500-000000-80-0-0.jpg"}
+    ]
+  };
+
+  const categories = ['videoclips', 'visualizers', 'eventos', 'cine', 'portadas', 'sonido'];
+  const sectionsContainer = document.getElementById('all-sections-container');
+
+  function renderAllSections() {
+    sectionsContainer.innerHTML = '';
+
+    categories.forEach((catKey) => {
+      const items = data[catKey] || [];
+      if (items.length === 0) return;
+
+      const secEl = document.createElement('div');
+      secEl.className = 'mb-16 last:mb-0';
+      secEl.id = catKey;
+
+      // Section Header with Bubble title ONLY
+      secEl.innerHTML = `
+        <div class="max-w-7xl mx-auto px-6 mb-6">
+          <h2 class="bubble-title text-4xl sm:text-6xl md:text-7xl lg:text-8xl leading-none">
+            ${catKey}
+          </h2>
+        </div>
+        ${catKey === 'sonido' ? `
+          <div class="max-w-7xl mx-auto px-6">
+            <div class="border border-black rounded-lg overflow-hidden bg-white shadow-sm" id="sound-list-container"></div>
+          </div>
+        ` : `
+          <div class="full-width-grid-container">
+            <div class="seamless-grid" id="grid-${catKey}"></div>
+          </div>
+        `}
+      `;
+
+      sectionsContainer.appendChild(secEl);
+
+      // Render custom audio list for Sonido section
+      if (catKey === 'sonido') {
+        const soundContainer = secEl.querySelector('#sound-list-container');
+        items.forEach((track, idx) => {
+          const trackRow = document.createElement('div');
+          trackRow.className = 'audio-track-row flex flex-col sm:flex-row items-center justify-between p-4 sm:p-6 cursor-pointer gap-4 group';
+          
+          trackRow.innerHTML = `
+            <div class="flex items-center gap-4 w-full sm:w-auto">
+              <span class="font-mono text-xs text-zinc-400 font-bold w-6">0${idx + 1}</span>
+              <img src="${track.poster}" alt="${track.title}" class="w-14 h-14 sm:w-16 sm:h-16 object-cover rounded border border-zinc-300 group-hover:scale-105 transition-transform">
+              <div>
+                <h4 class="text-lg sm:text-xl font-bold font-syne uppercase text-black leading-tight group-hover:text-zinc-700">${track.title}</h4>
+                <p class="text-xs sm:text-sm font-mono text-zinc-600 mt-0.5">${track.meta}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-end gap-6 w-full sm:w-auto pt-2 sm:pt-0 border-t sm:border-t-0 border-zinc-100">
+              <div class="flex items-center gap-1.5 h-5 px-3 py-1 bg-zinc-100 rounded-full border border-zinc-200">
+                <span class="sound-wave-bar"></span>
+                <span class="sound-wave-bar"></span>
+                <span class="sound-wave-bar"></span>
+                <span class="sound-wave-bar"></span>
+                <span class="sound-wave-bar"></span>
+              </div>
+
+              <div class="flex flex-wrap gap-1">
+                ${(track.roles || []).map(r => `<span class="text-[10px] uppercase font-mono px-2 py-0.5 border border-zinc-300 bg-white text-black rounded">${r}</span>`).join('')}
+              </div>
+
+              <button class="inline-flex items-center gap-2 px-4 py-2 bg-black text-white text-xs font-mono uppercase tracking-wider rounded-full group-hover:bg-zinc-800 transition-colors">
+                Escuchar
+                <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+          `;
+
+          trackRow.onclick = () => {
+            if (track.id) openVideo(track.id);
+          };
+
+          soundContainer.appendChild(trackRow);
+        });
+      } else {
+        // Standard video/image grid for other sections
+        const gridEl = secEl.querySelector(`#grid-${catKey}`);
+
+        items.forEach(work => {
+          const card = document.createElement('div');
+          card.className = `work-card relative group cursor-pointer overflow-hidden bg-white ${work.format || ''}`;
+
+          const mediaHTML = work.video
+            ? `<video autoplay muted loop playsinline referrerpolicy="no-referrer" poster="${work.poster}" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"><source src="${work.video}" type="video/mp4"></video>`
+            : `<img src="${work.poster}" alt="${work.title}" loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" onerror="this.src='https://placehold.co/600x400/ffffff/000000?text=Video+No+Disponible'">`;
+
+          const playBtnHTML = (work.format === 'cover' || work.format === 'cine') ? '' : `
+            <div class="play-btn-circle">
+              <svg class="w-4 h-4 fill-current translate-x-[1px]" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+          `;
+
+          card.innerHTML = `
+            <div class="thumb-box ${work.format || ''}">
+              ${mediaHTML}
+              ${playBtnHTML}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-4 flex flex-col justify-end">
+                <h4 class="text-white font-bold text-lg font-syne uppercase leading-tight">${work.title}</h4>
+                <p class="text-xs text-zinc-300 font-mono mt-0.5">${work.meta}</p>
+                <div class="flex flex-wrap gap-1 mt-2">
+                  ${(work.roles || []).map(r => `<span class="text-[9px] uppercase font-mono px-1.5 py-0.5 border border-white/40 bg-black/60 text-white backdrop-blur-sm rounded-sm">${r}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+
+          card.onclick = () => {
+            if (work.externalUrl) window.open(work.externalUrl, '_blank');
+            else if (work.id) openVideo(work.id);
+          };
+
+          gridEl.appendChild(card);
+        });
+      }
+    });
+  }
+
+  /* Bio Timeline Data */
+  const timelineData = [
+    {yr:"2012", text:"Empecé a <b>grabar y editar</b> en torno a 2012 videoclips con mis amigos. Aunque éramos críos y ninguno hacía música, cogíamos canciones famosas y grabábamos planos cantándolas, luego los editaba en el PC de mis padres."},
+    {yr:"2017", text:"Estudié un grado de <b>Preimpresión en Artes Gráficas</b>, sentando las bases del diseño editorial, tratamiento tipográfico y teoría del color."},
+    {yr:"2019", text:"Alquilamos un local entre amigos para convertirlo en nuestro <b>estudio de grabación musical</b>, adquiriendo experiencia en captura de audio, mezcla y producción sonora."},
+    {yr:"2021", text:"Ingresé en el grado de <b>Realización Audiovisual</b> para dar el salto técnico profesional en lenguaje cinemático y narrativa en pantalla."},
+    {yr:"2022", text:"Colaboré con el director <b>Ignacio Estaregui</b> en el largometraje <b>Rider</b>, asumiendo la realización integral del Making Of oficial de la película."},
+    {yr:"2023", text:"Prácticas en <b>Antena 3 (Atresmedia)</b> trabajando en flujo de trabajo televisivo de alto rendimiento."},
+    {yr:"2024", text:"Especialización técnica en <b>Sonido</b> para consolidar cinco años de aprendizaje autónomo en ingeniería acústica y postproducción sonora."},
+    {yr:"2025", text:"Curso intensivo de <b>Cinematografía</b> organizado por la reconocida escuela <b>ESCAC</b>."},
+    {yr:"2026", text:"Trabajé en el rodaje de la segunda temporada de la superproducción <b>Murderbot</b> como auxiliar de producción."},
+    {yr:"ACT", text:"Desarrollo continuo de proyectos independientes como director y realizador freelance para <b>videoclips, piezas promocionales y eventos en directo</b>."}
+  ];
+
+  const timelineEl = document.getElementById('timeline');
+  timelineData.forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'relative flex flex-col sm:flex-row gap-2 sm:gap-8 pl-8 sm:pl-0 items-start';
+    el.innerHTML = `
+      <div class="sm:w-28 flex-shrink-0">
+        <span class="text-sm font-bold font-mono text-black bg-zinc-100 border border-zinc-300 px-2.5 py-0.5 inline-block rounded">${item.yr}</span>
+      </div>
+      <p class="text-sm sm:text-base text-zinc-700 leading-relaxed max-w-2xl font-normal">
+        ${item.text}
+      </p>
+    `;
+    timelineEl.appendChild(el);
+  });
+
+  /* Modal Video Player */
+  const modal = document.getElementById('modal');
+  const player = document.getElementById('player');
+  function openVideo(id) {
+    player.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen class="w-full h-full border-0"></iframe>`;
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+  }
+
+  document.getElementById('modal-close').onclick = () => {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    player.innerHTML = '';
+  };
+  modal.onclick = (e) => {
+    if (e.target === modal) document.getElementById('modal-close').onclick();
+  };
+
+  // Initialize
+  renderAllSections();
+  </script>
+</body>
+</html>
